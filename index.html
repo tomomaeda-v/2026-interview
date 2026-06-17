@@ -218,7 +218,7 @@
     lines.push('-------------------------------------');
     lines.push('株式会社YSタレント オンライン面接会 申込フォームより送信');
 
-    var body = lines.join('\n');
+    var body = lines.join('\r\n');
     var href = 'mailto:' + TO
       + '?subject=' + encodeURIComponent(subject)
       + '&body=' + encodeURIComponent(body);
