@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オンライン面接会 申込・打合せ｜株式会社YSタレント</title>
+<style>
+  :root{
+    --navy:#1a3a6b; --navy2:#27508f; --orange:#e8702a; --orange2:#f59a3e;
+    --bg:#f3f5f9; --ink:#1f2937; --line:#dde3ec; --muted:#6b7280;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-text-size-adjust:100%}
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px 60px}
+  header.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:28px 16px 24px;text-align:center}
+  header.hero .co{font-size:13px;letter-spacing:.08em;opacity:.85}
+  header.hero h1{font-size:22px;margin-top:6px;font-weight:800}
+  header.hero .ev{margin-top:14px;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 14px;display:inline-block;font-size:14px}
+  header.hero .ev b{color:var(--orange2)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:20px;box-shadow:0 2px 10px rgba(20,40,80,.05)}
+  .step{font-size:13px;color:var(--orange);font-weight:700;letter-spacing:.05em}
+  h2{font-size:19px;margin:4px 0 4px;font-weight:800}
+  .lead{font-size:14px;color:var(--muted);margin-bottom:18px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:480px){.choices{grid-template-columns:1fr}}
+  .choice{border:2px solid var(--line);border-radius:14px;padding:20px 16px;cursor:pointer;text-align:center;transition:.15s;background:#fff}
+  .choice:hover{border-color:var(--orange2);transform:translateY(-2px)}
+  .choice.sel{border-color:var(--orange);background:#fff7f1;box-shadow:0 0 0 3px rgba(232,112,42,.12)}
+  .choice .ic{font-size:34px}
+  .choice .t{font-size:17px;font-weight:800;margin-top:8px}
+  .choice .d{font-size:12.5px;color:var(--muted);margin-top:6px}
+  form{margin-top:8px}
+  .row{margin-top:16px}
+  label{display:block;font-size:13.5px;font-weight:700;margin-bottom:6px}
+  label .req{color:#d33;font-size:12px;margin-left:4px}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;font-family:inherit;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy2);box-shadow:0 0 0 3px rgba(39,80,143,.12)}
+  textarea{min-height:90px;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:480px){.two{grid-template-columns:1fr}}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .slotbox{margin-top:6px}
+  .submit{margin-top:24px;width:100%;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;border:none;border-radius:10px;padding:15px;font-size:16.5px;font-weight:800;cursor:pointer;letter-spacing:.03em}
+  .submit:hover{filter:brightness(1.05)}
+  .note{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+  .back{display:inline-block;margin-top:4px;font-size:13px;color:var(--navy2);background:none;border:none;cursor:pointer;text-decoration:underline}
+  footer{text-align:center;font-size:12.5px;color:var(--muted);margin-top:26px;line-height:1.9}
+  footer a{color:var(--navy2)}
+  .hidden{display:none}
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:6px}
+  .badge.app{background:#eef4ff;color:var(--navy2)}
+  .badge.mtg{background:#fff1e8;color:var(--orange)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="co">外国人介護のリーディングカンパニー</div>
+  <h1>株式会社YSタレント<br>オンライン面接会</h1>
+  <div class="ev">📅 <b>2026年9月4日(金) 15:00–18:00</b>　ミャンマー・インドネシア人材と直接面接</div>
+</header>
+
+<div class="wrap">
+
+  <section id="step1" class="card">
+    <div class="step">STEP 1</div>
+    <h2>ご希望の手続きをお選びください</h2>
+    <p class="lead">「面接会へのお申込」または「事前のお打合せ」を選択してください。</p>
+    <div class="choices">
+      <div class="choice" data-type="apply" onclick="selectType('apply')">
+        <div class="ic">📝</div>
+        <div class="t">参加を申込む</div>
+        <div class="d">9/4の面接会に参加申込</div>
+      </div>
+      <div class="choice" data-type="meeting" onclick="selectType('meeting')">
+        <div class="ic">💬</div>
+        <div class="t">打合せを依頼</div>
+        <div class="d">事前のオンライン打合せ</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="step2" class="card hidden">
+    <div id="badgeApp" class="badge app hidden">面接会 参加申込</div>
+    <div id="badgeMtg" class="badge mtg hidden">事前打合せ 依頼</div>
+    <div class="step">STEP 2</div>
+    <h2 id="formTitle"></h2>
+    <p class="lead" id="formLead"></p>
+
+    <form id="reqForm" onsubmit="return sendMail(event)">
+      <div class="two">
+        <div class="row">
+          <label>貴社名・施設名 <span class="req">必須</span></label>
+          <input id="company" required placeholder="例）社会福祉法人○○会">
+        </div>
+        <div class="row">
+          <label>ご担当者名 <span class="req">必須</span></label>
+          <input id="name" required placeholder="例）山田 太郎">
+        </div>
+      </div>
+      <div class="two">
+        <div class="row">
+          <label>メールアドレス <span class="req">必須</span></label>
+          <input id="email" type="email" required placeholder="example@company.co.jp">
+        </div>
+        <div class="row">
+          <label>電話番号 <span class="req">必須</span></label>
+          <input id="tel" required placeholder="045-319-6844">
+        </div>
+      </div>
+
+      <div id="applyFields">
+        <div class="two">
+          <div class="row">
+            <label>ご関心のあるルート</label>
+            <select id="route">
+              <option value="">選択してください</option>
+              <option>ルート① ミャンマー × N2養成 → 訪問介護</option>
+              <option>ルート② インドネシア × 外免切替 → 訪問入浴</option>
+              <option>両方とも関心あり</option>
+              <option>未定・相談したい</option>
+            </select>
+          </div>
+          <div class="row">
+            <label>参加予定人数</label>
+            <input id="count" placeholder="例）2名">
+          </div>
+        </div>
+      </div>
+
+      <div id="meetingFields" class="hidden">
+        <div class="row">
+          <label>打合せ希望日時（第1〜第3希望）</label>
+          <div class="slotbox"><input id="slot1" placeholder="第1希望　例）8/25(月) 14:00〜"></div>
+          <div class="slotbox" style="margin-top:8px"><input id="slot2" placeholder="第2希望　例）8/26(火) 10:00〜"></div>
+          <div class="slotbox" style="margin-top:8px"><input id="slot3" placeholder="第3希望　例）8/27(水) 16:00〜"></div>
+          <p class="hint">オンライン（Zoom等）で実施します。URLは折り返しご連絡します。</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <label id="msgLabel">ご質問・ご要望（任意）</label>
+        <textarea id="message" placeholder="ご自由にご記入ください"></textarea>
+      </div>
+
+      <button type="submit" class="submit" id="submitBtn"></button>
+      <p class="note">送信ボタンを押すとメールソフトが起動し、<br><b>support@ystalent.co.jp</b> 宛にご入力内容が入ります。</p>
+      <div style="text-align:center"><button type="button" class="back" onclick="backToStep1()">← 選択画面に戻る</button></div>
+    </form>
+  </section>
+
+  <footer>
+    株式会社YSタレント　GLOBAL TALENT PROJECT<br>
+    東京・神奈川拠点 ／ 慶應義塾大学卒業<br>
+    TEL：045-319-6844　／
+    <a href="mailto:support@ystalent.co.jp">support@ystalent.co.jp</a><br>
+    <a href="https://www.ystalent.co.jp" target="_blank">www.ystalent.co.jp</a>
+  </footer>
+</div>
+
+<script>
+  var TO = "support@ystalent.co.jp";
+  var current = null;
+
+  function selectType(type){
+    current = type;
+    document.querySelectorAll('.choice').forEach(function(c){
+      c.classList.toggle('sel', c.dataset.type===type);
+    });
+    var apply = type==='apply';
+    document.getElementById('badgeApp').classList.toggle('hidden', !apply);
+    document.getElementById('badgeMtg').classList.toggle('hidden', apply);
+    document.getElementById('applyFields').classList.toggle('hidden', !apply);
+    document.getElementById('meetingFields').classList.toggle('hidden', apply);
+    document.getElementById('formTitle').textContent = apply ? 'オンライン面接会 参加申込フォーム' : '事前打合せ 依頼フォーム';
+    document.getElementById('formLead').textContent = apply
+      ? '2026年9月4日(金)の面接会へのお申込内容をご入力ください。'
+      : '面接会前のオンライン打合せをご希望の方はこちらからご依頼ください。';
+    document.getElementById('submitBtn').textContent = apply ? 'この内容で申込む' : 'この内容で打合せを依頼';
+    document.getElementById('step2').classList.remove('hidden');
+    document.getElementById('step2').scrollIntoView({behavior:'smooth'});
+  }
+
+  function backToStep1(){
+    document.getElementById('step2').classList.add('hidden');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function v(id){ var e=document.getElementById(id); return e? e.value.trim() : ''; }
+
+  function sendMail(e){
+    e.preventDefault();
+    var apply = current==='apply';
+    var subject = apply
+      ? '【面接会 参加申込】' + v('company')
+      : '【事前打合せ 依頼】' + v('company');
+
+    var lines = [];
+    lines.push(apply ? '■ オンライン面接会 参加申込' : '■ 事前打合せ 依頼');
+    lines.push('（対象：2026年9月4日(金) オンライン面接会）');
+    lines.push('');
+    lines.push('貴社名・施設名： ' + v('company'));
+    lines.push('ご担当者名　　： ' + v('name'));
+    lines.push('メールアドレス： ' + v('email'));
+    lines.push('電話番号　　　： ' + v('tel'));
+    lines.push('');
+    if(apply){
+      lines.push('ご関心ルート　： ' + (v('route')||'（未選択）'));
+      lines.push('参加予定人数　： ' + (v('count')||'（未記入）'));
+    } else {
+      lines.push('打合せ希望日時：');
+      lines.push('　第1希望： ' + (v('slot1')||'（未記入）'));
+      lines.push('　第2希望： ' + (v('slot2')||'（未記入）'));
+      lines.push('　第3希望： ' + (v('slot3')||'（未記入）'));
+    }
+    lines.push('');
+    lines.push('ご質問・ご要望：');
+    lines.push(v('message')||'（なし）');
+    lines.push('');
+    lines.push('-------------------------------------');
+    lines.push('株式会社YSタレント オンライン面接会 申込フォームより送信');
+
+    var body = lines.join('\n');
+    var href = 'mailto:' + TO
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+    window.location.href = href;
+    return false;
+  }
+</script>
+</body>
+</html>
